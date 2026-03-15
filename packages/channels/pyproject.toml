@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "heliacore-channels"
+version = "0.1.0"
+description = "Enterprise messaging channel adapters for HeliaCoreNexus"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "httpx>=0.26.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+teams = ["botbuilder-core>=4.16.0"]
+slack = ["slack-sdk>=3.30.0"]
+line = ["line-bot-sdk>=3.0.0"]
+google = ["google-auth>=2.0.0", "google-api-python-client>=2.0.0"]
+all = [
+    "heliacore-channels[teams,slack,line,google]",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/heliacore_channels"]

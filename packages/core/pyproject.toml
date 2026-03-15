@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "heliacore-nexus-core"
+version = "0.1.0"
+description = "HeliaCoreNexus core platform — A2A multi-agent orchestration + AgentVerse visualization"
+readme = "../../README.md"
+license = "Apache-2.0"
+authors = [
+    {name = "Heliacore", email = "dev@heliacore.com"}
+]
+requires-python = ">=3.11"
+dependencies = [
+    # A2A Protocol
+    "a2a>=0.44.0",
+    "a2a-sdk[http-server]>=0.3.0",
+    # Web framework
+    "fastapi>=0.115.0",
+    "uvicorn>=0.27.0",
+    "httpx>=0.26.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    # CLI
+    "click>=8.0.0",
+    # Async
+    "anyio>=4.0.0",
+]
+
+[project.optional-dependencies]
+all = [
+    "heliacore-channels",
+    "heliacore-demo",
+    "nats-py>=2.7.0",
+    "asyncpg>=0.29.0",
+    "aiosqlite>=0.19.0",
+]
+channels = ["heliacore-channels"]
+demo = ["heliacore-demo"]
+
+[project.scripts]
+heliacore = "heliacore.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/heliacore"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"static" = "heliacore/static"

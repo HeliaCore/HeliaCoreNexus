@@ -1,0 +1,17 @@
+[project]
+name = "heliacore-nexus"
+version = "0.1.0"
+description = "Enterprise AI Digital Workforce Platform"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    {name = "Heliacore", email = "dev@heliacore.com"}
+]
+requires-python = ">=3.11"
+
+[tool.uv]
+workspace = { members = ["packages/*"] }
+
+[tool.pytest.ini_options]
+testpaths = ["packages/core/tests", "packages/channels/tests", "packages/demo/tests"]
+asyncio_mode = "auto"
