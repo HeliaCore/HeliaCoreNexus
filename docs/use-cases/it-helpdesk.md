@@ -98,7 +98,7 @@ heliacore serve --mode full
 curl -X POST http://localhost:8080/v1/registry/agents \
   -d '{
     "name": "IT Helpdesk Agent",
-    "url": "http://10.0.1.50:9000",
+    "url": "http://your-agent-host:9000",
     "skills": [{"id": "it-support", "name": "IT Support", "tags": ["vpn","account","password"]}]
   }'
 

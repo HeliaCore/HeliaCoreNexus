@@ -16,7 +16,7 @@ Register a new agent with the platform.
 {
   "name": "Customer Service Agent",
   "description": "Handles customer inquiries via knowledge base lookup",
-  "url": "http://10.0.1.50:9000",
+  "url": "http://your-agent-host:9000",
   "version": "1.0.0",
   "skills": [
     {
@@ -42,7 +42,7 @@ Register a new agent with the platform.
 {
   "id": "a3f8c2d1-...",
   "name": "Customer Service Agent",
-  "url": "http://10.0.1.50:9000",
+  "url": "http://your-agent-host:9000",
   "version": "1.0.0",
   "skills": [...],
   "health": {
